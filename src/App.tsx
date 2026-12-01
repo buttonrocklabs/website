@@ -6,7 +6,6 @@ import Terms from "./pages/Terms";
 import BlogIndex from "./pages/BlogIndex";
 import BlogPost from "./pages/BlogPost";
 import Start from "./pages/Start";
-import SignalFire from "./pages/SignalFire";
 import { captureAttribution } from "./lib/attribution";
 
 function App() {
@@ -20,7 +19,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/start" element={<Start />} />
-          <Route path="/sf-137e1454fe33ace25e674267c66e5d16" element={<SignalFire />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/blog" element={<BlogIndex />} />
