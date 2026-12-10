@@ -5,14 +5,10 @@
 # version: dev-side bumps of any size, runtime bumps only at patch level, and
 # anything that touches `overrides` always waits for a human.
 #
-# Worth knowing in THIS repo: almost nothing here is dev-side. `typescript`,
-# `@types/*`, `@vitejs/plugin-react`, `@tailwindcss/vite` and `tw-animate-css`
-# all sit in `dependencies` rather than `devDependencies`, and they reach
-# `vite` from a production path, so all 98 packages in the lockfile read as
-# runtime. Until that split is corrected, auto-merge here effectively means
-# "patch bumps only" -- the grouped `patches` PR below still lands on its own,
-# but the dev-tooling minors and majors will wait for a human. Nothing is
-# unsafe about that, it is just less automation than the other two repos get.
+# Build-time packages (`typescript`, `@types/*`, `tailwindcss`,
+# `tw-animate-css`, `vite` and its plugins) live in `devDependencies` (BRL-65),
+# so the lockfile marks them dev and the grouped dev-tooling minors and majors
+# are eligible for auto-merge like in the other two repos.
 #
 # Dependabot cannot see `overrides` at all, so .github/workflows/override-staleness.yml
 # covers the other direction: noticing when one of our hand-placed pins has
