@@ -5,3 +5,10 @@ dist
 .env.local
 .forge-session
 .vite
+
+# Local-only agent/editor state (never track)
+.claude/settings.local.json
+.claude/worktrees/
+.forge-session.closed
+.env.*
+!.env.example
