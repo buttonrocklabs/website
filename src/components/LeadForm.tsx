@@ -36,7 +36,7 @@ async function failureRef(res: Response): Promise<string> {
 }
 
 const field =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40";
+  "w-full rounded-xl border border-border bg-card px-4 py-3 text-base md:text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40";
 const label = "block text-[12px] font-semibold uppercase tracking-widest text-muted-foreground mb-1.5 text-left";
 
 export default function LeadForm({ idPrefix = "lead" }: { idPrefix?: string }) {

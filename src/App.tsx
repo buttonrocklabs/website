@@ -6,6 +6,7 @@ import Terms from "./pages/Terms";
 import BlogIndex from "./pages/BlogIndex";
 import BlogPost from "./pages/BlogPost";
 import Start from "./pages/Start";
+import NotFound from "./pages/NotFound";
 import { captureAttribution } from "./lib/attribution";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </div>
     </BrowserRouter>
