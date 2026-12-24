@@ -22,6 +22,12 @@ export default function BlogPost() {
     document.title = pageTitle(postTitle);
     return () => {
       document.title = SITE_NAME;
+      // The canonical link and Article JSON-LD the server wrote belong to the
+      // post that was hard-loaded; drop them so the next page does not carry them.
+      document.querySelector('link[rel="canonical"]')?.remove();
+      document.querySelectorAll('script[type="application/ld+json"]').forEach((el) => {
+        if (el.textContent?.includes('"@type":"Article"')) el.remove();
+      });
     };
   }, [postTitle]);
 
