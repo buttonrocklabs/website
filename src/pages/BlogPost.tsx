@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
 import { getPost, formatDate } from "@/lib/posts";
+import { pageTitle, SITE_NAME } from "@/lib/seo";
 import { BlogNav, BlogFooter } from "@/pages/BlogIndex";
 
 export default function BlogPost() {
@@ -11,6 +12,18 @@ export default function BlogPost() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  // BRL-59: the tab title follows the post. On a hard load the server already
+  // wrote the post's title into the shell, so leaving restores the site name
+  // instead of whatever the title was on arrival.
+  const postTitle = post?.title;
+  useEffect(() => {
+    if (!postTitle) return;
+    document.title = pageTitle(postTitle);
+    return () => {
+      document.title = SITE_NAME;
+    };
+  }, [postTitle]);
 
   if (!post) {
     return (

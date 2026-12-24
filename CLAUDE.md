@@ -102,6 +102,7 @@ BRL_web/
 │   ├── content/
 │   │   └── blog/
 │   │       └── *.md              — blog posts (frontmatter + markdown body)
+│   │   └── blogMeta.ts           — post list for the Pages Functions (head tags, /rss.xml, /sitemap.xml); a new post also gets an entry here, copied from its frontmatter (scripts/seo.test.mjs fails if they differ)
 │   ├── lib/
 │   │   └── posts.ts              — markdown loader (frontmatter parser + marked)
 │   └── pages/
