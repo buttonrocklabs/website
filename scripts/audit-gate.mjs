@@ -89,7 +89,10 @@ export function evaluate({ all, prod, exceptions, today }) {
   const excepted = [];
   const expiring = [];
 
-  for (const adv of allHigh.values()) {
+  // Union, so an advisory that only the --omit=dev report carries is still judged.
+  const found = new Map([...allHigh, ...prodHigh]);
+
+  for (const adv of found.values()) {
     const label = `${adv.id} ${adv.package} ${adv.range} (${adv.severity}): ${adv.title}`;
     const ex = byId.get(adv.id);
     if (prodHigh.has(adv.id)) {
@@ -104,7 +107,7 @@ export function evaluate({ all, prod, exceptions, today }) {
       if (left <= WARN_DAYS_LEFT) expiring.push(`${adv.id} exception ${ex.ticket} expires ${ex.expires} (${left} days)`);
     }
   }
-  const stale = exceptions.filter((e) => !allHigh.has(e.id)).map((e) => `${e.id} (${e.ticket}) matches nothing in the audit, remove it`);
+  const stale = exceptions.filter((e) => !found.has(e.id)).map((e) => `${e.id} (${e.ticket}) matches nothing in the audit, remove it`);
   return { failures, excepted, stale, expiring };
 }
 

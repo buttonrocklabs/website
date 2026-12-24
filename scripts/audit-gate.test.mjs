@@ -78,6 +78,13 @@ test("an excepted advisory fails when it reaches the production tree", () => {
   assert.match(r.failures[0], /production tree/);
 });
 
+test("an advisory that appears only in the production report still fails", () => {
+  const r = run({ all: report(), prod: report(adv(PICO, "picomatch")) });
+  assert.equal(r.failures.length, 1);
+  assert.match(r.failures[0], /production tree/);
+  assert.equal(r.stale.length, 0);
+});
+
 test("valid through the expiry date, failing the day after", () => {
   assert.equal(run({ today: "2026-12-17" }).failures.length, 0);
   const r = run({ today: "2026-12-18" });

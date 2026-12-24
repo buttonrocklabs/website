@@ -39,7 +39,13 @@ function touchRows(label: string, t: Touch | undefined): string {
   return rows.join("");
 }
 
+// The bare production alias. The zone's rate limiting rule does not cover it, so it takes no leads.
+// Hash preview hosts (<hash>.website-bd7.pages.dev) stay open for testing.
+const UNPROTECTED_HOST = "website-bd7.pages.dev";
+
 export const onRequestPost = async ({ request, env }: { request: Request; env: Env }) => {
+  if (new URL(request.url).hostname === UNPROTECTED_HOST) return json({ error: "forbidden" }, 403);
+
   const origin = request.headers.get("Origin");
   if (origin) {
     try {
@@ -54,6 +60,7 @@ export const onRequestPost = async ({ request, env }: { request: Request; env: E
     const text = await request.text();
     if (text.length > 20000) return json({ error: "too_large" }, 413);
     body = JSON.parse(text);
+    if (body === null || typeof body !== "object" || Array.isArray(body)) return json({ error: "bad_request" }, 400);
   } catch {
     return json({ error: "bad_request" }, 400);
   }

@@ -6,6 +6,8 @@
 2. The form (src/components/LeadForm.tsx) appears on the Home contact section and on `/start`. Submitting posts the form plus attribution to `/api/lead`.
 3. `functions/api/lead.ts` validates, drops bots (honeypot, origin check), and emails the lead to Greg through Brevo. Subject line: `[BRL lead: <source>] <intent>: <name>`. The body carries the full first and last touch.
 
+Flood control is a Cloudflare zone rate limiting rule on buttonrocklabs.com (Security > Rate limiting rules): URI Path equals `/api/lead`, counted by IP, 5 requests per 10 seconds, block for 10 seconds. The bare `website-bd7.pages.dev` alias sits outside the zone, so the Function answers it with 403.
+
 Visits that never submit the form are not measured by this. For visit counts, turn on Cloudflare Web Analytics (Pages project > Metrics) and allow its script in `public/_headers`, and update the Privacy page.
 
 ## One-time setup (Cloudflare Pages > website > Settings > Variables and Secrets)
